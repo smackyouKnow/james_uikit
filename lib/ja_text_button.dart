@@ -4,7 +4,13 @@ import 'package:flutter/widgets.dart';
 class JATextButton extends StatefulWidget {
   final VoidCallback? onPressed;
   final String text;
-  const JATextButton({super.key, required this.onPressed, required this.text});
+  final Color? backColor;
+  const JATextButton({
+    super.key,
+    required this.onPressed,
+    required this.text,
+    this.backColor,
+  });
 
   @override
   State<StatefulWidget> createState() {
@@ -15,10 +21,14 @@ class JATextButton extends StatefulWidget {
 class _JATextButtonState extends State<JATextButton> {
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
+    return Container(
+      color: widget.backColor,
+      child: OutlinedButton(
         onPressed: widget.onPressed,
+
         child: Text(
           widget.text,
-        ));
+        )),
+    );
   }
 }
